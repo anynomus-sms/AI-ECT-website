@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-ECT Tumbler & Cybersecurity Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Orbitron', sans-serif;
+      background:#0a0a0a;
+      color:#00fffc;
+      overflow-x:hidden;
+    }
+
+    /* Neon animated background */
+    body::before {
+      content:"";
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: radial-gradient(circle at 50% 50%, rgba(0,255,252,0.15), transparent 70%);
+      animation:pulse 6s infinite alternate;
+      z-index:-1;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity:0.7; }
+      100% { transform: scale(1.5); opacity:0.3; }
+    }
+
+    header {
+      text-align:center;
+      padding:100px 20px 60px;
+      border-bottom:1px solid #00fffc;
+    }
+
+    header h1 {
+      font-size:4em;
+      color:#00fffc;
+      text-shadow:0 0 10px #00fffc,0 0 20px #00fffc,0 0 30px #00fffc;
+      margin-bottom:20px;
+      animation:flicker 3s infinite;
+    }
+    @keyframes flicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { text-shadow:0 0 5px #00fffc,0 0 10px #00fffc,0 0 20px #00fffc; }
+      20%,22%,24%,55% { text-shadow:none; }
+    }
+
+    header p {
+      font-size:1.2em;
+      color:#a0fff0;
+      max-width:700px;
+      margin:0 auto 40px;
+    }
+
+    .btn {
+      display:inline-block;
+      padding:18px 40px;
+      color:#0a0a0a;
+      background:#00fffc;
+      font-weight:bold;
+      font-size:1.1em;
+      border-radius:50px;
+      text-decoration:none;
+      box-shadow:0 0 20px #00fffc,0 0 40px #00fffc,0 0 60px #00fffc;
+      transition:0.3s;
+    }
+
+    .btn:hover {
+      background:#00e0e0;
+      box-shadow:0 0 30px #00e0e0,0 0 60px #00e0e0,0 0 90px #00e0e0;
+    }
+
+    section {
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    section h2 {
+      font-size:3em;
+      margin-bottom:30px;
+      color:#00fffc;
+      text-shadow:0 0 5px #00fffc,0 0 10px #00fffc;
+    }
+
+    section p {
+      max-width:800px;
+      margin:0 auto 50px;
+      font-size:1.2em;
+      color:#a0fff0;
+    }
+
+    .features {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:40px;
+    }
+
+    .feature-card {
+      background:rgba(0,255,252,0.05);
+      padding:30px;
+      border-radius:20px;
+      max-width:300px;
+      flex:1 1 250px;
+      box-shadow:0 0 10px #00fffc,0 0 20px #00fffc inset;
+      transition:0.3s;
+    }
+
+    .feature-card:hover {
+      transform:translateY(-10px);
+      background:rgba(0,255,252,0.15);
+      box-shadow:0 0 30px #00fffc,0 0 60px #00fffc inset;
+    }
+
+    .feature-card h3 {
+      font-size:1.5em;
+      margin-bottom:15px;
+      color:#00fffc;
+    }
+
+    .tumbler-mockup {
+      margin:50px auto;
+      width:250px;
+      height:500px;
+      background:linear-gradient(145deg,#00fffc,#0a0a0a);
+      border-radius:50px;
+      box-shadow:0 0 30px #00fffc inset,0 0 50px #00fffc;
+      position:relative;
+      animation:float 4s infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    .screen {
+      position:absolute;
+      top:50px; left:50%;
+      transform:translateX(-50%);
+      width:180px;
+      height:250px;
+      background:#000;
+      border-radius:20px;
+      box-shadow:0 0 10px #00fffc inset;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#00fffc;
+      font-size:1em;
+      text-align:center;
+      padding:10px;
+    }
+
+    footer {
+      text-align:center;
+      padding:50px 20px;
+      background:rgba(0,0,0,0.9);
+      border-top:1px solid #00fffc;
+      font-size:0.95em;
+      color:#00fffc;
+    }
+
+    @media(max-width:768px){
+      header h1 { font-size:3em; }
+      section h2 { font-size:2.2em; }
+      .tumbler-mockup { width:180px; height:360px; }
+      .screen { width:130px; height:180px; top:40px; font-size:0.9em; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AI-ECT Tumbler</h1>
+    <p>Smart tumbler futuristik dengan <strong>AI voice command</strong> dan <strong>OS mandiri</strong>. Mainkan juga game <strong>Cybersecurity</strong> online langsung di web!</p>
+    <a href="#features" class="btn">Pelajari Fitur</a>
+  </header>
+
+  <section id="features">
+    <h2>Fitur Futuristik AI-ECT</h2>
+    <p>AI-ECT Tumbler membawa teknologi futuristik ke genggaman tangan Anda:</p>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Voice Command</h3>
+        <p>Kendalikan tumbler dengan suara: mulai dari suhu minuman hingga akses OS mini.</p>
+      </div>
+      <div class="feature-card">
+        <h3>OS Mandiri</h3>
+        <p>Sistem operasi eksklusif untuk personalisasi, kontrol, dan monitoring mini apps.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Cybersecurity Game Online</h3>
+        <p>Mainkan game keamanan siber langsung di web, belajar hacking & defense dengan aman.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Futuristic Design</h3>
+        <p>LED neon, efek animasi floating, dan tampilan canggih membuat AI-ECT menonjol.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mockup Tumbler AI-ECT</h2>
+    <div class="tumbler-mockup">
+      <div class="screen">AI-ECT OS<br>Voice & Control Interface</div>
+    </div>
+    <a href="https://example.com/game" target="_blank" class="btn">Main Cybersecurity Game</a>
+  </section>
+
+  <footer>
+    &copy; 2025 AI-ECT Tumbler — By Majesty Production. Semua hak dilindungi.
+  </footer>
+
+</body>
+</html>
+
